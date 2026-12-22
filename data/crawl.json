@@ -1,11 +1,11 @@
 {
  "mode": "incremental",
- "started_at": "2026-12-22T05:57:28Z",
- "finished_at": "2026-12-22T05:57:50Z",
+ "started_at": "2026-12-22T06:56:32Z",
+ "finished_at": "2026-12-22T06:56:54Z",
  "requests": 7,
  "retries": 0,
- "records_changed": 297,
- "records_total": 389460,
+ "records_changed": 228,
+ "records_total": 389641,
  "last_full_crawl": "2026-12-22T03:36:11Z",
  "user_agent": "smith-lab-mcp-registry-census/1.0 (+https://github.com/Smith-synapsis-ai/lab-p005-mcp-registry-census)"
 }

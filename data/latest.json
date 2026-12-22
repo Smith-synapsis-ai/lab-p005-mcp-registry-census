@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T05:57:28Z",
+ "generated_at": "2026-12-22T06:56:32Z",
  "source": "https://registry.modelcontextprotocol.io/v0.1/servers",
  "source_licence": "Registry Data is dedicated to the public domain under CC0 1.0 (MCP Registry Terms of Service, section 10)",
  "licence": "CC0-1.0",
@@ -20,27 +20,27 @@
  },
  "crawl": {
   "mode": "incremental",
-  "started_at": "2026-12-22T05:57:28Z",
-  "finished_at": "2026-12-22T05:57:50Z",
+  "started_at": "2026-12-22T06:56:32Z",
+  "finished_at": "2026-12-22T06:56:54Z",
   "requests": 7,
   "retries": 0,
-  "records_changed": 297,
-  "records_total": 389460,
+  "records_changed": 228,
+  "records_total": 389641,
   "last_full_crawl": "2026-12-22T03:36:11Z",
   "user_agent": "smith-lab-mcp-registry-census/1.0 (+https://github.com/Smith-synapsis-ai/lab-p005-mcp-registry-census)"
  },
- "headline": "104,636 servers, 63,733 publishers; 1,357 new servers yesterday (21 Dec 2026), 33.7 % of them from 10 namespaces.",
+ "headline": "104,717 servers, 63,761 publishers; 1,357 new servers yesterday (21 Dec 2026), 33.7 % of them from 10 namespaces.",
  "totals": {
-  "servers": 104636,
-  "versions": 389460,
-  "publishers": 63733,
+  "servers": 104717,
+  "versions": 389641,
+  "publishers": 63761,
   "servers_by_status": {
-   "active": 100295,
+   "active": 100376,
    "deleted": 2781,
    "deprecated": 1560
   },
   "versions_by_status": {
-   "active": 370231,
+   "active": 370412,
    "deleted": 8834,
    "deprecated": 10395
   },
@@ -197,7 +197,7 @@
     "share_pct": 1.1,
     "new_versions": 186,
     "active_days": 2,
-    "servers_total": 95
+    "servers_total": 135
    },
    {
     "namespace": "io.github.qordjr2037-ctrl",
@@ -366,19 +366,19 @@
  },
  "today_partial": {
   "date": "2026-12-22",
-  "new_servers_so_far": 247,
-  "new_versions_so_far": 853,
+  "new_servers_so_far": 328,
+  "new_versions_so_far": 1034,
   "note": "partial UTC day up to the crawl; not in daily.csv"
  },
  "package_types": {
   "basis": "latest version of each listed server",
-  "servers": 101855,
+  "servers": 101936,
   "primary": {
-   "remote": 66902,
-   "npm": 23272,
+   "remote": 66980,
+   "npm": 23274,
    "pypi": 6772,
    "oci": 1374,
-   "mcpb": 2404,
+   "mcpb": 2405,
    "other": 1131
   },
   "primary_pct": {
@@ -390,15 +390,15 @@
    "other": 1.1
   },
   "has_type": {
-   "remote": 73368,
-   "npm": 23405,
+   "remote": 73447,
+   "npm": 23407,
    "pypi": 7000,
    "oci": 2935,
-   "mcpb": 2728,
+   "mcpb": 2729,
    "other": 1166
   },
   "has_type_pct": {
-   "remote": 72.0,
+   "remote": 72.1,
    "npm": 23.0,
    "pypi": 6.9,
    "oci": 2.9,
@@ -409,7 +409,7 @@
   "neither_remotes_nor_packages": 712
  },
  "repository_url": {
-  "servers": 61236,
+  "servers": 61289,
   "share_pct": 60.1,
   "basis": "latest version of each listed server"
  },
@@ -421,11 +421,11 @@
   "basis": "exact description text of the latest version of each listed server"
  },
  "findings": [
-  "As of 22 Dec 2026 the registry holds 104,636 servers (389,460 versions) from 63,733 namespaces; 2,781 of these servers (2.7 %) now carry the status \"deleted\".",
+  "As of 22 Dec 2026 the registry holds 104,717 servers (389,641 versions) from 63,761 namespaces; 2,781 of these servers (2.7 %) now carry the status \"deleted\".",
   "The day with the most new servers so far is 23 Nov 2026: 2,022 new servers from 1,831 active namespaces; io.github.mrfentmen alone published 944 of them.",
   "The most new servers from one namespace in one UTC day: 1,222 by io.github.sadri-dridi on 9 Sep 2026. 126 namespaces have published 20 or more new servers on at least one day.",
   "In the 7 days 15 Dec 2026 to 21 Dec 2026, 8,996 new servers came from 5,753 namespaces; the 10 most active namespaces published 18.5 % of them, the largest being app.apick (521).",
   "In the 30 days to 21 Dec 2026 the registry gained 32,819 new servers, about 1,094 a day, and 20,010 new namespaces.",
-  "Of the 101,855 servers not marked deleted, 60.1 % give a repository URL in their latest version, and 0.4 % share an identical description with at least 9 other servers (10 such descriptions)."
+  "Of the 101,936 servers not marked deleted, 60.1 % give a repository URL in their latest version, and 0.4 % share an identical description with at least 9 other servers (10 such descriptions)."
  ]
 }
