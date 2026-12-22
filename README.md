@@ -16,7 +16,7 @@ Data as of 2026-12-22T04:10:22Z (UTC). Last 7 days (2026-12-15 to 2026-12-21): 8
 
 ## Data files
 
-All files are rebuilt every day at about 05:20 UTC by [`.github/workflows/census.yml`](.github/workflows/census.yml). All days are UTC days.
+All files are rebuilt every day, from 05:17 UTC (with a backup slot at 09:47 UTC in case GitHub drops the first), by [`.github/workflows/census.yml`](.github/workflows/census.yml). All days are UTC days.
 
 | File | What it holds |
 |---|---|

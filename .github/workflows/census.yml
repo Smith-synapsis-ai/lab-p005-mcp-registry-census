@@ -6,6 +6,9 @@ name: census
 on:
   schedule:
     - cron: "17 5 * * *"
+    # Backup slot: GitHub can delay or drop a scheduled run. A scheduled run
+    # does nothing when a census already ran that UTC day (see "gate" below).
+    - cron: "47 9 * * *"
   workflow_dispatch:
     inputs:
       full:
@@ -33,18 +36,41 @@ jobs:
       contents: write
       actions: write          # prune old snapshot caches
     outputs:
+      ran: ${{ steps.gate.outputs.run }}
       released: ${{ steps.release.outputs.tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # the branch tip, not the commit the run was triggered on: a run that
+          # waited behind another one must see that run's data commit
+          ref: ${{ github.ref }}
+
+      # Only scheduled runs can skip; a manual run (workflow_dispatch) never does.
+      - name: Gate - did a census already run today (UTC)?
+        id: gate
+        run: |
+          run=true
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            last=$(jq -r '.generated_at // ""' data/latest.json | cut -c1-10)
+            today=$(date -u +%F)
+            if [ "$last" = "$today" ]; then
+              run=false
+              echo "::notice::A census already ran today ($today UTC): this scheduled run does nothing."
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.gate.outputs.run == 'true'
         with:
           python-version: "3.12"
 
       - name: Unit tests
+        if: steps.gate.outputs.run == 'true'
         run: python -m unittest discover -s tests -v
 
       - name: Restore snapshot from cache
+        if: steps.gate.outputs.run == 'true'
         id: cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -53,7 +79,7 @@ jobs:
           restore-keys: snapshot-
 
       - name: Fallback - snapshot from the newest release
-        if: hashFiles('state/snapshot.jsonl.gz') == '' && !inputs.full
+        if: steps.gate.outputs.run == 'true' && hashFiles('state/snapshot.jsonl.gz') == '' && !inputs.full
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -65,17 +91,20 @@ jobs:
           fi
 
       - name: Crawl the registry
+        if: steps.gate.outputs.run == 'true'
         run: |
           mkdir -p state
           python census/crawl.py --snapshot "$SNAPSHOT" --report "$REPORT" ${{ inputs.full && '--full' || '' }}
 
       - name: Save snapshot to cache
+        if: steps.gate.outputs.run == 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: state
           key: snapshot-${{ github.run_id }}
 
       - name: Prune older snapshot caches
+        if: steps.gate.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -83,12 +112,15 @@ jobs:
             | while read -r id; do gh cache delete "$id" --repo "$GITHUB_REPOSITORY" || true; done
 
       - name: Build data files
+        if: steps.gate.outputs.run == 'true'
         run: python census/build.py data --snapshot "$SNAPSHOT" --out . --crawl-report "$REPORT"
 
       - name: Check data files
+        if: steps.gate.outputs.run == 'true'
         run: python census/check.py --repo .
 
       - name: Commit data
+        if: steps.gate.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -102,6 +134,7 @@ jobs:
           fi
 
       - name: Weekly snapshot release
+        if: steps.gate.outputs.run == 'true'
         id: release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -136,9 +169,11 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - name: Build site
+        if: steps.gate.outputs.run == 'true'
         run: python census/build.py site --repo . --out _site
 
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: steps.gate.outputs.run == 'true'
         with:
           path: _site
 
@@ -147,6 +182,7 @@ jobs:
       group: pages-deploy
       cancel-in-progress: false
     needs: census
+    if: needs.census.outputs.ran == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

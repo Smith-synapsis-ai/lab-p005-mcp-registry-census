@@ -678,7 +678,7 @@ def page_html(lj: dict, daily: list[dict], gen: dt.datetime) -> str:
 
 <section aria-labelledby="h-use">
 <h2 id="h-use">How to use the data</h2>
-<p>All files are rebuilt every day at about 05:20 UTC. The data is dedicated to the public domain (CC0 1.0), like the registry metadata it comes from; the code is MIT.</p>
+<p>All files are rebuilt every day, from 05:17 UTC (with a backup slot at 09:47 UTC). The data is dedicated to the public domain (CC0 1.0), like the registry metadata it comes from; the code is MIT.</p>
 <div class="scroll"><table>
 <tr><th>File</th><th>What it holds</th><th>Links</th></tr>
 {file_rows}
