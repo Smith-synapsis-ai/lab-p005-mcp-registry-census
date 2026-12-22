@@ -238,6 +238,7 @@ def analyse(versions: list[Version], now: dt.datetime) -> dict:
     has = collections.Counter()
     for s in listed:
         has.update(all_types(s["latest"].server))
+    neither = sum(1 for s in listed if not s["latest"].server.get("packages") and not s["latest"].server.get("remotes"))
     with_repo = sum(1 for s in listed if ((s["latest"].server.get("repository") or {}).get("url") or "").strip())
     desc = collections.Counter((s["latest"].server.get("description") or "").strip() for s in listed)
     desc.pop("", None)
@@ -310,6 +311,7 @@ def analyse(versions: list[Version], now: dt.datetime) -> dict:
         "types_primary": {t: prim.get(t, 0) for t in TYPES},
         "types_has": {t: has.get(t, 0) for t in TYPES},
         "repo_url": with_repo,
+        "neither": neither,
         "reuse": {"descriptions": len(reused), "servers": reused_servers},
         "w1": window(1),
         "w7": window(7),
@@ -431,6 +433,7 @@ def latest_json(a: dict, gen: dt.datetime, crawl: dict | None) -> dict:
             "has_type": a["types_has"],
             "has_type_pct": {t: pct(n, lst) for t, n in a["types_has"].items()},
             "rule": "primary = registryType of the first package; 'remote' when the version has remotes and no packages",
+            "neither_remotes_nor_packages": a["neither"],
         },
         "repository_url": {"servers": a["repo_url"], "share_pct": pct(a["repo_url"], lst),
                            "basis": "latest version of each listed server"},
@@ -530,7 +533,7 @@ def page_html(lj: dict, daily: list[dict], gen: dt.datetime) -> str:
                         y_label="servers", cid="cumulative-servers",
                         caption=src.format("cumulative_servers", *span))
     c_share = charts.dual(charts.line_by_date, xs, share, title="Share of each day's new servers from that day's top 10 namespaces",
-                          y_label="% of new servers", cid="top10-share", y_max=100, unit="%",
+                          y_label="% of the day's new servers", cid="top10-share", y_max=100, unit="%",
                           caption=src.format("top10_share_pct", *span) + " Gaps are days without new servers.")
 
     # monthly mix of new servers by primary package type (sums of daily.csv)
@@ -550,7 +553,7 @@ def page_html(lj: dict, daily: list[dict], gen: dt.datetime) -> str:
     c_mix_month = charts.dual(charts.stacked_bars, mlabels, mseries,
                               title="New servers per month by package type",
                               y_label="new servers", cid="type-mix-monthly", legend_keys=TYPES,
-                              caption=f"Sums of the new_&lt;type&gt; columns of daily.csv; the last month runs to {e(daily[-1]['date'])}.",
+                              caption=f"Monthly totals of the daily new servers by package type of their first version (data: <a href=\"data/daily.csv\">daily.csv</a>); the latest month runs to {e(daily[-1]['date'])}.",
                               table=mtable)
     prim = lj["package_types"]["primary"]
     c_mix_now = charts.hbars([(t, prim[t]) for t in TYPES],
@@ -655,7 +658,7 @@ def page_html(lj: dict, daily: list[dict], gen: dt.datetime) -> str:
 {c_share}
 {c_mix_month}
 {c_mix_now}
-<p class="small">Primary package type of listed servers: {e(mix_line)}. Servers that have at least one package or remote of each type: {e(has_line)} (a server can have several).</p>
+<p class="small">Primary package type of listed servers: {e(mix_line)}. Servers that have at least one package or remote of each type: {e(has_line)} (a server can have several). Listed servers whose latest version declares neither remotes nor packages: {fmt(pt.get('neither_remotes_nor_packages', 0))}.</p>
 </section>
 
 <section aria-labelledby="h-top">

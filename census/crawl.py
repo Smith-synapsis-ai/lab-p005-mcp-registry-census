@@ -37,7 +37,7 @@ USER_AGENT = ("smith-lab-mcp-registry-census/1.0 "
               "(+https://github.com/Smith-synapsis-ai/lab-p005-mcp-registry-census)")
 PAGE_LIMIT = 100            # the API maximum
 MIN_INTERVAL_S = 0.5        # at most 2 requests a second
-MAX_PAGES = 4000            # hard cap per run (400,000 records)
+MAX_PAGES = 12000           # hard cap per run (1.2 million records; about 3x the registry in Dec 2026)
 MAX_TRIES = 7
 OVERLAP = dt.timedelta(hours=3)
 FULL_EVERY_DAYS = 28        # re-read everything now and then (catches erased entries)

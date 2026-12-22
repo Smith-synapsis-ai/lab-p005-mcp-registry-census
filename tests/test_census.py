@@ -95,6 +95,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(pt["primary"]["npm"], 1)
         self.assertEqual(pt["primary"]["pypi"], 0)       # the pypi server is deleted
         self.assertEqual(self.lj["repository_url"]["servers"], 1)
+        self.assertEqual(pt["neither_remotes_nor_packages"], 0)
         self.assertEqual(self.lj["description_reuse"]["servers_with_reused_description"], 25)
         self.assertEqual(self.lj["last_1_day"]["top_namespaces"][0]["namespace"], "io.github.bulk")
         self.assertIn("29 servers, 4 publishers; 25 new servers yesterday", self.lj["headline"])

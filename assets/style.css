@@ -38,7 +38,7 @@ figure.card { margin: 0 0 22px; padding: 12px 12px 6px; background: var(--card);
 figcaption { font-weight: 600; margin-bottom: 6px; }
 svg.chart { display: block; width: 100%; height: auto; }
 svg.chart.narrow { display: none; }
-svg.chart.hb { max-width: 560px; }
+svg.chart.hb { max-width: 430px; }
 @media (max-width: 620px) {
   svg.chart.wide { display: none; }
   svg.chart.narrow { display: block; }

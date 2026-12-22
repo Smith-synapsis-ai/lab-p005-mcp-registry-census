@@ -11,8 +11,8 @@ import datetime as dt
 import html
 import math
 
-WIDE = {"w": 900, "h": 360, "font": 13, "left": 64, "right": 18, "top": 16, "bottom": 40, "kind": "wide"}
-NARROW = {"w": 400, "h": 300, "font": 12, "left": 52, "right": 12, "top": 14, "bottom": 40, "kind": "narrow"}
+WIDE = {"w": 900, "h": 370, "font": 13, "left": 64, "right": 18, "top": 30, "bottom": 50, "kind": "wide"}
+NARROW = {"w": 360, "h": 330, "font": 14, "left": 50, "right": 12, "top": 30, "bottom": 54, "kind": "narrow"}
 TYPE_CLASS = {"remote": "c1", "npm": "c2", "pypi": "c3", "oci": "c4", "mcpb": "c5", "other": "c6"}
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -53,6 +53,8 @@ def _frame(L, ticks, y_of, unit, x_axis_svg, y_label):
                    f'font-size="{f}">{e(num(t, unit))}</text>')
     base = y_of(0)
     out.append(f'<line class="axis" x1="{L["left"]}" x2="{L["w"] - L["right"]}" y1="{base:.1f}" y2="{base:.1f}"/>')
+    if y_label:
+        out.append(f'<text class="tick ytitle" x="4" y="{f + 2}" font-size="{f}">{e(y_label)}</text>')
     out.append(x_axis_svg)
     return "".join(out)
 
@@ -183,7 +185,7 @@ def stacked_bars(L, labels, series, *, title, cid, y_label="", unit="", y_max=No
         xl.append(f'<text class="tick" x="{L["left"] + bw * (i + 0.5):.1f}" y="{y0 + f + 6}" text-anchor="middle" '
                   f'font-size="{f}">{t}</text>')
         if mm == "01" or i == 0:
-            xl.append(f'<text class="tick" x="{L["left"] + bw * (i + 0.5):.1f}" y="{y0 + 2 * f + 8}" '
+            xl.append(f'<text class="tick" x="{L["left"] + bw * (i + 0.5):.1f}" y="{y0 + 2 * f + 14}" '
                       f'text-anchor="middle" font-size="{f}">{yy}</text>')
     L2 = dict(L)
     return _svg(L2, _frame(L, ticks, y_of, unit, "".join(xl), y_label) + "".join(out), title, cid)
@@ -200,12 +202,12 @@ def dual(fn, *args, title, cid, caption="", legend_keys=None, table="", **kw) ->
     lg = legend(legend_keys) if legend_keys else ""
     cap = f'<p class="small">{caption}</p>' if caption else ""
     return (f'<figure class="card" id="{cid}" data-chart="{cid}"><figcaption>{e(title)}</figcaption>'
-            f'{lg}{wide}{narrow}{cap}{table}</figure>')
+            f'{lg}{wide}{narrow}{cap}</figure>{table}')
 
 
 def hbars(items, *, title, cid, total, caption="", table=""):
     """Horizontal bars with value labels; one responsive SVG is enough."""
-    W, row, f, left, right = 400, 34, 13, 74, 96
+    W, row, f, left, right = 360, 34, 14, 62, 112
     H = row * len(items) + 10
     vmax = max(v for _, v in items) or 1
     span = W - left - right
@@ -222,4 +224,4 @@ def hbars(items, *, title, cid, total, caption="", table=""):
            f'<title id="{cid}-t">{e(title)}</title>{"".join(out)}</svg>')
     cap = f'<p class="small">{caption}</p>' if caption else ""
     return (f'<figure class="card" id="{cid}" data-chart="{cid}"><figcaption>{e(title)}</figcaption>'
-            f'{svg}{cap}{table}</figure>')
+            f'{svg}{cap}</figure>{table}')
