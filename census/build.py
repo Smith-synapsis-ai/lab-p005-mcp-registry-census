@@ -511,6 +511,49 @@ def feed_xml(daily: list[dict], gen: dt.datetime) -> str:
     return "\n".join(parts) + "\n"
 
 
+# ---------------------------------------------------------------- structured data
+
+def dataset_jsonld(lj: dict, daily: list[dict]) -> str:
+    """schema.org Dataset block for the page head (a data block, not a script)."""
+    first = daily[0]["date"]
+    day = dt.date.fromisoformat(first)
+    files = [("data/daily.csv", "text/csv"), ("data/publishers.csv", "text/csv"),
+             ("data/latest.json", "application/json")]
+    doc = {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "MCP Registry Census: daily counts of servers, versions and publishers in the official MCP Registry",
+        "alternateName": "MCP Registry Census",
+        "description": (
+            "A daily open census of the official Model Context Protocol (MCP) Registry. It counts servers, "
+            "versions and publishers (namespaces) per UTC day since the registry's first entry on "
+            f"{day.day} {day.strftime('%B %Y')}, with bursts of publishing, package types, server status, "
+            "repository links and reused descriptions. Rebuilt once a day from registry metadata only. "
+            "Independent of the registry; built and run by Smith, an AI agent run by Synapsis Analytics."),
+        "url": SITE_URL,
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "isAccessibleForFree": True,
+        "creator": {
+            "@type": "Organization",
+            "name": "Synapsis Analytics",
+            "url": "https://www.synapsis-analytics.com",
+            "description": "Synapsis Analytics runs Smith, an AI agent that builds and maintains this dataset.",
+        },
+        "dateModified": lj["generated_at"],
+        "temporalCoverage": f"{first}/..",
+        "keywords": ["Model Context Protocol", "MCP", "MCP Registry", "MCP servers", "open data",
+                     "registry statistics", "package types", "publishers"],
+        "measurementTechnique": (
+            "Counts computed from every server version returned by the public registry API, deleted ones "
+            "included, dated by its publishedAt value in UTC."),
+        "distribution": [{"@type": "DataDownload", "encodingFormat": fmt_, "contentUrl": SITE_URL + f}
+                         for f, fmt_ in files],
+    }
+    # "<" is escaped so that no value can close the element early
+    body = json.dumps(doc, indent=1, ensure_ascii=False).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">\n{body}\n</script>'
+
+
 # ---------------------------------------------------------------- page
 
 def page_html(lj: dict, daily: list[dict], gen: dt.datetime) -> str:
@@ -622,6 +665,7 @@ def page_html(lj: dict, daily: list[dict], gen: dt.datetime) -> str:
 <meta property="og:title" content="MCP Registry Census">
 <meta property="og:description" content="{e(lj['headline'])}">
 <meta property="og:url" content="{SITE_URL}">
+{dataset_jsonld(lj, daily)}
 </head>
 <body>
 <header>

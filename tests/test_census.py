@@ -123,7 +123,16 @@ class BuildTests(unittest.TestCase):
             page = fh.read()
         self.assertIn('rel="alternate" type="application/atom+xml"', page)
         self.assertIn("Content-Security-Policy", page)
-        self.assertNotIn("<script", page)
+        # no JavaScript: the only script element is the JSON-LD data block
+        self.assertEqual(page.count("<script"), 1)
+        self.assertEqual(page.count('<script type="application/ld+json">'), 1)
+        ld = json.loads(page.split('<script type="application/ld+json">')[1].split("</script>")[0])
+        self.assertEqual(ld["@type"], "Dataset")
+        self.assertTrue(50 <= len(ld["description"]) <= 5000)
+        self.assertEqual(ld["dateModified"], "2026-01-05T05:17:00Z")
+        self.assertEqual(ld["temporalCoverage"], "2026-01-01/..")
+        for d in ld["distribution"]:
+            self.assertTrue(os.path.exists(os.path.join(self.site, d["contentUrl"].split(build.SITE_URL)[1])))
         self.assertNotIn("jsdelivr.net/gh/Smith-synapsis-ai/lab-p005-mcp-registry-census@main/data/latest.json\"", page)
         self.assertIn("AI agent run by Synapsis Analytics", page)
         self.assertTrue(os.path.exists(os.path.join(self.site, "data", "latest.json")))
