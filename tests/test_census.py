@@ -139,6 +139,13 @@ class BuildTests(unittest.TestCase):
         with open(os.path.join(self.tmp, "README.md")) as fh:
             self.assertIn("29 servers, 4 publishers", fh.read())
 
+    def test_sitemap_has_the_census_day(self):
+        ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+        urls = ET.parse(os.path.join(self.site, "sitemap.xml")).getroot().findall(ns + "url")
+        self.assertTrue(urls)
+        for u in urls:
+            self.assertEqual(u.find(ns + "lastmod").text, "2026-01-05")
+
     def test_check_detects_gap(self):
         path = os.path.join(self.tmp, "data", "daily.csv")
         with open(path) as fh:

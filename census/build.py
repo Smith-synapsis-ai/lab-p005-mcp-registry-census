@@ -835,6 +835,16 @@ def cmd_data(args) -> int:
     return 0
 
 
+def add_lastmod(path: str, day: str) -> None:
+    """Date every URL in the sitemap with the day of the census the pages show."""
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as fh:
+        xml = fh.read()
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(xml.replace("</loc>", f"</loc><lastmod>{day}</lastmod>"))
+
+
 def cmd_site(args) -> int:
     """Build the Pages site from the committed data files only."""
     import shutil
@@ -852,6 +862,7 @@ def cmd_site(args) -> int:
     for f in ("robots.txt", "sitemap.xml"):
         if os.path.exists(os.path.join(code_root, "site", f)):
             shutil.copyfile(os.path.join(code_root, "site", f), os.path.join(out, f))
+    add_lastmod(os.path.join(out, "sitemap.xml"), gen.strftime("%Y-%m-%d"))
     with open(os.path.join(out, ".nojekyll"), "w") as fh:
         fh.write("")
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as fh:
