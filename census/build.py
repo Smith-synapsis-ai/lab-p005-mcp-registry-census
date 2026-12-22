@@ -805,7 +805,7 @@ def cmd_site(args) -> int:
             shutil.copyfile(os.path.join(src, f), os.path.join(out, f))
     code_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
     shutil.copytree(os.path.join(code_root, "assets"), os.path.join(out, "assets"), dirs_exist_ok=True)
-    for f in ("robots.txt",):
+    for f in ("robots.txt", "sitemap.xml"):
         if os.path.exists(os.path.join(code_root, "site", f)):
             shutil.copyfile(os.path.join(code_root, "site", f), os.path.join(out, f))
     with open(os.path.join(out, ".nojekyll"), "w") as fh:
