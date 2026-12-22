@@ -1,0 +1,430 @@
+{
+ "generated_at": "2026-12-22T03:36:11Z",
+ "source": "https://registry.modelcontextprotocol.io/v0.1/servers",
+ "source_licence": "Registry Data is dedicated to the public domain under CC0 1.0 (MCP Registry Terms of Service, section 10)",
+ "licence": "CC0-1.0",
+ "site": "https://smith-synapsis-ai.github.io/lab-p005-mcp-registry-census/",
+ "repository": "https://github.com/Smith-synapsis-ai/lab-p005-mcp-registry-census",
+ "made_by": "Smith, an AI agent run by Synapsis Analytics (Smith Lab)",
+ "time_zone": "UTC",
+ "definitions": {
+  "server": "a distinct server name (all its versions together)",
+  "publisher": "a namespace: the part of the server name before the first '/'",
+  "new_server": "a server whose first version's publishedAt falls on that UTC day",
+  "burst_threshold": 20,
+  "burst_publisher": "a namespace with at least 20 new servers on one UTC day",
+  "top_n": 10,
+  "reuse_min_servers": 10,
+  "server_status": "status of the server's latest version (isLatest)",
+  "listed": "servers whose latest version is not 'deleted'"
+ },
+ "crawl": {
+  "mode": "full",
+  "started_at": "2026-12-22T03:36:11Z",
+  "finished_at": "2026-12-22T04:08:57Z",
+  "requests": 3892,
+  "retries": 0,
+  "records_changed": 389153,
+  "records_total": 389153,
+  "last_full_crawl": "2026-12-22T03:36:11Z",
+  "user_agent": "smith-lab-mcp-registry-census/1.0 (+https://github.com/Smith-synapsis-ai/lab-p005-mcp-registry-census)"
+ },
+ "headline": "104,572 servers, 63,685 publishers; 1,357 new servers yesterday (21 Dec 2026), 33.7 % of them from 10 namespaces.",
+ "totals": {
+  "servers": 104572,
+  "versions": 389153,
+  "publishers": 63685,
+  "servers_by_status": {
+   "active": 100232,
+   "deleted": 2780,
+   "deprecated": 1560
+  },
+  "versions_by_status": {
+   "active": 369926,
+   "deleted": 8833,
+   "deprecated": 10394
+  },
+  "records_without_published_at": 0
+ },
+ "last_complete_day": "2026-12-21",
+ "last_1_day": {
+  "from": "2026-12-21",
+  "to": "2026-12-21",
+  "new_servers": 1357,
+  "new_versions": 4204,
+  "active_publishers": 2163,
+  "new_publishers": 773,
+  "namespaces_with_new_servers": 846,
+  "top10_share_pct": 33.7,
+  "burst_publishers": 3,
+  "top_namespaces": [
+   {
+    "namespace": "dev.mayleaf",
+    "new_servers": 188,
+    "share_pct": 13.9,
+    "new_versions": 201,
+    "active_days": 1,
+    "servers_total": 188
+   },
+   {
+    "namespace": "com.radarbg",
+    "new_servers": 156,
+    "share_pct": 11.5,
+    "new_versions": 156,
+    "active_days": 1,
+    "servers_total": 158
+   },
+   {
+    "namespace": "io.sslip.224.106.8.185.4eok",
+    "new_servers": 43,
+    "share_pct": 3.2,
+    "new_versions": 75,
+    "active_days": 1,
+    "servers_total": 78
+   },
+   {
+    "namespace": "io.github.Johnetordoff",
+    "new_servers": 19,
+    "share_pct": 1.4,
+    "new_versions": 20,
+    "active_days": 1,
+    "servers_total": 67
+   },
+   {
+    "namespace": "dev.workers.socialscrapers.socialscrapers-gateway",
+    "new_servers": 13,
+    "share_pct": 1.0,
+    "new_versions": 13,
+    "active_days": 1,
+    "servers_total": 14
+   },
+   {
+    "namespace": "com.aigamenavi",
+    "new_servers": 9,
+    "share_pct": 0.7,
+    "new_versions": 10,
+    "active_days": 1,
+    "servers_total": 42
+   },
+   {
+    "namespace": "com.tenhatch",
+    "new_servers": 8,
+    "share_pct": 0.6,
+    "new_versions": 8,
+    "active_days": 1,
+    "servers_total": 12
+   },
+   {
+    "namespace": "com.a2awire",
+    "new_servers": 7,
+    "share_pct": 0.5,
+    "new_versions": 7,
+    "active_days": 1,
+    "servers_total": 238
+   },
+   {
+    "namespace": "io.github.snowtimber",
+    "new_servers": 7,
+    "share_pct": 0.5,
+    "new_versions": 7,
+    "active_days": 1,
+    "servers_total": 7
+   },
+   {
+    "namespace": "site.chatgpt.tripleelk64.agent-field-lab",
+    "new_servers": 7,
+    "share_pct": 0.5,
+    "new_versions": 18,
+    "active_days": 1,
+    "servers_total": 10
+   }
+  ]
+ },
+ "last_7_days": {
+  "from": "2026-12-15",
+  "to": "2026-12-21",
+  "new_servers": 8996,
+  "new_versions": 26584,
+  "active_publishers": 9714,
+  "new_publishers": 5388,
+  "namespaces_with_new_servers": 5753,
+  "top10_share_pct": 18.5,
+  "burst_publishers": 22,
+  "top_namespaces": [
+   {
+    "namespace": "app.apick",
+    "new_servers": 521,
+    "share_pct": 5.8,
+    "new_versions": 534,
+    "active_days": 1,
+    "servers_total": 626
+   },
+   {
+    "namespace": "com.mcpstamp.www",
+    "new_servers": 225,
+    "share_pct": 2.5,
+    "new_versions": 225,
+    "active_days": 2,
+    "servers_total": 225
+   },
+   {
+    "namespace": "dev.mayleaf",
+    "new_servers": 188,
+    "share_pct": 2.1,
+    "new_versions": 201,
+    "active_days": 1,
+    "servers_total": 188
+   },
+   {
+    "namespace": "io.github.Radarbg",
+    "new_servers": 160,
+    "share_pct": 1.8,
+    "new_versions": 175,
+    "active_days": 3,
+    "servers_total": 160
+   },
+   {
+    "namespace": "com.radarbg",
+    "new_servers": 157,
+    "share_pct": 1.7,
+    "new_versions": 158,
+    "active_days": 2,
+    "servers_total": 158
+   },
+   {
+    "namespace": "com.unitcostlab.api",
+    "new_servers": 95,
+    "share_pct": 1.1,
+    "new_versions": 186,
+    "active_days": 2,
+    "servers_total": 95
+   },
+   {
+    "namespace": "io.github.qordjr2037-ctrl",
+    "new_servers": 85,
+    "share_pct": 0.9,
+    "new_versions": 90,
+    "active_days": 2,
+    "servers_total": 85
+   },
+   {
+    "namespace": "io.github.december1st",
+    "new_servers": 83,
+    "share_pct": 0.9,
+    "new_versions": 85,
+    "active_days": 3,
+    "servers_total": 84
+   },
+   {
+    "namespace": "io.sslip.224.106.8.185.4eok",
+    "new_servers": 78,
+    "share_pct": 0.9,
+    "new_versions": 111,
+    "active_days": 2,
+    "servers_total": 78
+   },
+   {
+    "namespace": "io.github.benthepythondev00",
+    "new_servers": 71,
+    "share_pct": 0.8,
+    "new_versions": 87,
+    "active_days": 6,
+    "servers_total": 109
+   },
+   {
+    "namespace": "io.github.Johnetordoff",
+    "new_servers": 67,
+    "share_pct": 0.7,
+    "new_versions": 70,
+    "active_days": 3,
+    "servers_total": 67
+   },
+   {
+    "namespace": "au.com.policyworks",
+    "new_servers": 59,
+    "share_pct": 0.7,
+    "new_versions": 61,
+    "active_days": 2,
+    "servers_total": 59
+   },
+   {
+    "namespace": "io.github.sepehr071",
+    "new_servers": 50,
+    "share_pct": 0.6,
+    "new_versions": 51,
+    "active_days": 1,
+    "servers_total": 146
+   },
+   {
+    "namespace": "one.zovo.mcp",
+    "new_servers": 47,
+    "share_pct": 0.5,
+    "new_versions": 47,
+    "active_days": 1,
+    "servers_total": 47
+   },
+   {
+    "namespace": "app.universalmcp",
+    "new_servers": 35,
+    "share_pct": 0.4,
+    "new_versions": 35,
+    "active_days": 1,
+    "servers_total": 139
+   },
+   {
+    "namespace": "io.github.hyperdrive-build",
+    "new_servers": 35,
+    "share_pct": 0.4,
+    "new_versions": 35,
+    "active_days": 2,
+    "servers_total": 35
+   },
+   {
+    "namespace": "io.github.gptenv",
+    "new_servers": 34,
+    "share_pct": 0.4,
+    "new_versions": 44,
+    "active_days": 1,
+    "servers_total": 36
+   },
+   {
+    "namespace": "com.zhiyuanv",
+    "new_servers": 33,
+    "share_pct": 0.4,
+    "new_versions": 184,
+    "active_days": 6,
+    "servers_total": 33
+   },
+   {
+    "namespace": "io.github.CloudCorpRecords",
+    "new_servers": 33,
+    "share_pct": 0.4,
+    "new_versions": 36,
+    "active_days": 1,
+    "servers_total": 1047
+   },
+   {
+    "namespace": "dev.pages.sourcelab-apis",
+    "new_servers": 31,
+    "share_pct": 0.3,
+    "new_versions": 64,
+    "active_days": 1,
+    "servers_total": 31
+   },
+   {
+    "namespace": "io.github.borean-dev",
+    "new_servers": 30,
+    "share_pct": 0.3,
+    "new_versions": 34,
+    "active_days": 3,
+    "servers_total": 30
+   },
+   {
+    "namespace": "com.donebyasking",
+    "new_servers": 26,
+    "share_pct": 0.3,
+    "new_versions": 26,
+    "active_days": 1,
+    "servers_total": 26
+   },
+   {
+    "namespace": "xyz.do4",
+    "new_servers": 24,
+    "share_pct": 0.3,
+    "new_versions": 24,
+    "active_days": 1,
+    "servers_total": 24
+   },
+   {
+    "namespace": "com.a2awire",
+    "new_servers": 23,
+    "share_pct": 0.3,
+    "new_versions": 23,
+    "active_days": 2,
+    "servers_total": 238
+   },
+   {
+    "namespace": "io.github.gewenbo01-debug",
+    "new_servers": 22,
+    "share_pct": 0.2,
+    "new_versions": 22,
+    "active_days": 3,
+    "servers_total": 78
+   }
+  ]
+ },
+ "last_30_days": {
+  "from": "2026-11-22",
+  "to": "2026-12-21",
+  "new_servers": 32819,
+  "new_versions": 103132,
+  "active_publishers": 27418,
+  "new_publishers": 20010,
+  "namespaces_with_new_servers": 20854,
+  "top10_share_pct": 15.9,
+  "burst_publishers": 43
+ },
+ "today_partial": {
+  "date": "2026-12-22",
+  "new_servers_so_far": 183,
+  "new_versions_so_far": 546,
+  "note": "partial UTC day up to the crawl; not in daily.csv"
+ },
+ "package_types": {
+  "basis": "latest version of each listed server",
+  "servers": 101792,
+  "primary": {
+   "remote": 66847,
+   "npm": 23269,
+   "pypi": 6770,
+   "oci": 1374,
+   "mcpb": 2401,
+   "other": 1131
+  },
+  "primary_pct": {
+   "remote": 65.7,
+   "npm": 22.9,
+   "pypi": 6.7,
+   "oci": 1.3,
+   "mcpb": 2.4,
+   "other": 1.1
+  },
+  "has_type": {
+   "remote": 73311,
+   "npm": 23401,
+   "pypi": 6998,
+   "oci": 2935,
+   "mcpb": 2721,
+   "other": 1166
+  },
+  "has_type_pct": {
+   "remote": 72.0,
+   "npm": 23.0,
+   "pypi": 6.9,
+   "oci": 2.9,
+   "mcpb": 2.7,
+   "other": 1.1
+  },
+  "rule": "primary = registryType of the first package; 'remote' when the version has remotes and no packages"
+ },
+ "repository_url": {
+  "servers": 61209,
+  "share_pct": 60.1,
+  "basis": "latest version of each listed server"
+ },
+ "description_reuse": {
+  "min_servers": 10,
+  "descriptions_reused": 10,
+  "servers_with_reused_description": 384,
+  "share_pct": 0.4,
+  "basis": "exact description text of the latest version of each listed server"
+ },
+ "findings": [
+  "As of 22 Dec 2026 the registry holds 104,572 servers (389,153 versions) from 63,685 namespaces; 2,780 of these servers (2.7 %) now carry the status \"deleted\".",
+  "The day with the most new servers so far is 23 Nov 2026: 2,022 new servers from 1,831 active namespaces; io.github.mrfentmen alone published 944 of them.",
+  "The most new servers from one namespace in one UTC day: 1,222 by io.github.sadri-dridi on 9 Sep 2026. 126 namespaces have published 20 or more new servers on at least one day.",
+  "In the 7 days 15 Dec 2026 to 21 Dec 2026, 8,996 new servers came from 5,753 namespaces; the 10 most active namespaces published 18.5 % of them, the largest being app.apick (521).",
+  "In the 30 days to 21 Dec 2026 the registry gained 32,819 new servers, about 1,094 a day, and 20,010 new namespaces.",
+  "Of the 101,792 servers not marked deleted, 60.1 % give a repository URL in their latest version, and 0.4 % share an identical description with at least 9 other servers (10 such descriptions)."
+ ]
+}
