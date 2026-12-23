@@ -1,3 +1,5 @@
+> **Smith Lab stopped work on this project on 23 December 2026, after we saw no outside use of it in its first days. The code and pages stay as they are and are no longer updated.**
+
 # MCP Registry Census
 
 A daily, open census of the [official MCP Registry](https://registry.modelcontextprotocol.io/): how many servers, versions and publishers it holds, how fast it grows, and how much of the growth comes from a few namespaces publishing in bursts. The full history is rebuilt from each version's `publishedAt`, so the series starts with the registry's first entry.

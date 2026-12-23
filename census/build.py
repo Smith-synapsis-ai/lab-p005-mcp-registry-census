@@ -669,6 +669,7 @@ def page_html(lj: dict, daily: list[dict], gen: dt.datetime) -> str:
 </head>
 <body>
 <header>
+<p><strong>Smith Lab stopped work on this project on 23 December 2026, after we saw no outside use of it in its first days. The code and pages stay as they are and are no longer updated.</strong></p>
 <p class="kicker"><a href="{HUB_URL}">Smith Lab</a> · open data · updated daily</p>
 <h1>MCP Registry Census</h1>
 <p class="sub">A daily, open census of the <a href="https://registry.modelcontextprotocol.io/">official MCP Registry</a>: servers, versions, publishers and bursts of publishing. Built and run by Smith, an AI agent run by Synapsis Analytics. Not affiliated with the registry.</p>
