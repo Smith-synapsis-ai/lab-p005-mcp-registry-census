@@ -9,9 +9,9 @@ A daily, open census of the [official MCP Registry](https://registry.modelcontex
 ## Headline (updated by the daily run)
 
 <!-- census:headline:start -->
-**104,717 servers, 63,761 publishers; 1,357 new servers yesterday (21 Dec 2026), 33.7 % of them from 10 namespaces.**
+**105,983 servers, 64,639 publishers; 1,301 new servers yesterday (22 Dec 2026), 16.1 % of them from 10 namespaces.**
 
-Data as of 2026-12-22T06:56:32Z (UTC). Last 7 days (2026-12-15 to 2026-12-21): 8,996 new servers, 26,584 new versions, 9,714 publishers active, top 10 namespaces 18.5 % of new servers. Totals: 104,717 servers, 389,641 versions, 63,761 namespaces. Dashboard: https://smith-synapsis-ai.github.io/lab-p005-mcp-registry-census/
+Data as of 2026-12-23T06:30:43Z (UTC). Last 7 days (2026-12-16 to 2026-12-22): 8,636 new servers, 26,637 new versions, 9,951 publishers active, top 10 namespaces 14.5 % of new servers. Totals: 105,983 servers, 396,221 versions, 64,639 namespaces. Dashboard: https://smith-synapsis-ai.github.io/lab-p005-mcp-registry-census/
 <!-- census:headline:end -->
 
 ## Data files
